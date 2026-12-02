@@ -1,10 +1,10 @@
 # Hướng dẫn dùng Postman cho API Đặc Sản Lâm Đồng
 
-Bộ Postman này gồm **78 request** và hơn **200 phép kiểm tra tự động**: đăng nhập 3 vai trò, giỏ hàng, đặt hàng, xử lý đơn, quản trị sản phẩm / bài viết / tài khoản, và thử các trường hợp sai (thiếu quyền, dữ liệu xấu).
+Bộ Postman này gồm **84 request** và **208 kiểm thử tự động**: đăng nhập 3 vai trò, giỏ hàng, đặt hàng, xử lý đơn, quản trị sản phẩm / bài viết / tài khoản, và thử các trường hợp sai (thiếu quyền, dữ liệu xấu).
 
 ## Bước 0: Chuẩn bị
 1. Chạy website: mở terminal trong thư mục dự án, gõ `npm run dev` (địa chỉ mặc định `http://localhost:3000`).
-2. Database đã nhập `sqldoan-moi.sql` (và `database/migration-hardening.sql`). Tài khoản mẫu, mật khẩu đều là `123456`:
+2. Database đã nhập `database/sqldoan-moi.sql`. Tài khoản mẫu, mật khẩu đều là `123456`:
    - Khách: `khacha@gmail.com`
    - Nhân viên: `staff@dacsanlamdong.vn`
    - Admin: `admin@dacsanlamdong.vn`
@@ -64,4 +64,4 @@ Thư mục chạy theo thứ tự, và Postman tự giữ cookie đăng nhập:
 | `Could not get response` / ECONNREFUSED | Website chưa chạy hoặc sai `baseUrl`. Chạy `npm run dev` |
 | Nhiều request báo 401 | Chưa chạy request đăng nhập của thư mục đó. Hãy chạy cả thư mục theo thứ tự thay vì chạy lẻ |
 | Đăng nhập báo 423 (khóa) | Gõ sai mật khẩu 5 lần sẽ khóa 15 phút. Mở khóa bằng SQL: `UPDATE users SET failed_attempts=0, locked_until=NULL;` |
-| "Không tìm thấy quy cách còn hàng" | Request đầu tiên không tìm được sản phẩm còn ≥ 20 hàng. Nhập thêm tồn kho hoặc chạy lại `sqldoan-moi.sql` |
+| "Không tìm thấy quy cách còn hàng" | Request đầu tiên không tìm được sản phẩm còn ≥ 20 hàng. Nhập thêm tồn kho hoặc chạy lại `database/sqldoan-moi.sql` |
