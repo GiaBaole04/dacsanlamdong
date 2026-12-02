@@ -4,7 +4,7 @@
 
 Website giới thiệu và bán đặc sản của ba vùng đất Lâm Đồng, Đắk Nông và Bình Thuận, nay hợp nhất thành tỉnh Lâm Đồng (từ 01/07/2025). Đồ án thực tập tốt nghiệp, viết bằng JavaScript.
 
-> Sinh viên thực hiện: Lê Huỳnh gia Bảo, K15THO0003, K15THO1
+> Sinh viên thực hiện: Lê Huỳnh Gia Bảo, K15THO0003, K15THO1
 
 ## Tính năng
 
@@ -32,39 +32,39 @@ Next.js 16 (App Router), React 19, Tailwind CSS 4, MariaDB (thư viện `mysql2`
 
 ## Cài đặt và chạy
 
-Yêu cầu: Node.js 20.9 trở lên và MariaDB (hoặc MySQL).
+Yêu cầu: Node.js 20.9 trở lên và MariaDB 10.3 trở lên.
 
-1. Cài thư viện:
-   ```
+1. Tải mã nguồn và cài thư viện:
+   ```bash
+   git clone https://github.com/GiaBaole04/dacsanlamdong.git
+   cd dacsanlamdong
    npm install
    ```
-2. Tạo cơ sở dữ liệu `dacsanlamdong` rồi nhập file SQL của đồ án (`sqldoan-moi.sql`, nộp kèm báo cáo). File này tạo các bảng và dữ liệu mẫu. Sau đó chạy tiếp, theo thứ tự (cần MariaDB 10.3 trở lên):
-   - `database/migration-hardening.sql`: thêm ràng buộc CHECK (giá, tồn kho, số lượng không âm) và chỉ mục.
-   - `database/seed-demo-data.sql` (tùy chọn): thêm khoảng 400 đơn hàng và 30 khách trong 12 tháng gần nhất để trang Thống kê có biểu đồ khi demo. Chạy lại nhiều lần vẫn an toàn.
-3. Tạo file `.env` từ mẫu rồi điền giá trị thật:
-   ```
+2. Tạo cơ sở dữ liệu `dacsanlamdong` rồi nhập tệp `database/sqldoan-moi.sql` (đã gồm bảng, ràng buộc `CHECK`, chỉ mục và dữ liệu mẫu gồm 6 danh mục, 18 sản phẩm với 45 lựa chọn khối lượng và 6 bài viết câu chuyện).
+   - Tùy chọn: nhập thêm tệp `database/seed-demo-data.sql` để có dữ liệu mẫu tài khoản và đơn hàng phục vụ trang thống kê và gợi ý khách mua cùng.
+3. Tạo tệp `.env` từ tệp mẫu rồi điền thông tin kết nối cơ sở dữ liệu, `JWT_SECRET`, tài khoản Gmail (mật khẩu ứng dụng), thông tin ngân hàng nhận tiền và khóa Gemini API (tùy chọn):
+   ```bash
    copy .env.example .env
    ```
    (trên macOS/Linux dùng `cp .env.example .env`)
-4. Chạy chế độ phát triển:
-   ```
+4. Chạy chế độ phát triển rồi mở http://localhost:3000:
+   ```bash
    npm run dev
    ```
-   Mở http://localhost:3000.
 5. Chạy bản chính thức:
-   ```
+   ```bash
    npm run build
    npm start
    ```
 
 ## Tài liệu API
-Toàn bộ 40 thao tác của 27 endpoint được mô tả trong thư mục `docs/`:
+Toàn bộ 40 điểm truy cập thuộc 27 đường dẫn được mô tả trong thư mục `docs/`:
 
 | File | Dùng để |
 |---|---|
-| `docs/openapi.yaml` | Tài liệu chuẩn OpenAPI 3 (Swagger). Mở bằng https://editor.swagger.io (File → Import file) để xem và thử API |
-| `docs/postman/DacSanLamDong.postman_collection.json` | Bộ request + kiểm thử tự động cho Postman (78 request, 200+ phép kiểm tra) |
-| `docs/postman/Local.postman_environment.json` | Biến môi trường cho Postman (địa chỉ server, tài khoản mẫu) |
+| `docs/openapi.yaml` | Tài liệu chuẩn OpenAPI 3 (Swagger) của 40 điểm truy cập API. Mở bằng https://editor.swagger.io (File → Import file) để xem và thử API |
+| `docs/postman/DacSanLamDong.postman_collection.json` | Bộ sưu tập Postman gồm 84 request và 208 kiểm thử tự động |
+| `docs/postman/Local.postman_environment.json` | Biến môi trường Local cho Postman (địa chỉ máy chủ, tài khoản thử) |
 | `docs/HUONG-DAN-API-POSTMAN.md` | Hướng dẫn từng bước dùng Postman |
 
 Quy ước chung: xác thực bằng cookie `session_token` (cấp bởi `POST /api/auth/login`); ba vai trò `customer`, `staff`, `admin`; mọi lỗi đều là JSON `{ "error": "thông báo tiếng Việt" }` kèm mã HTTP phù hợp (400, 401, 403, 404, 409, 429, 500).
@@ -82,11 +82,11 @@ Quy ước chung: xác thực bằng cookie `session_token` (cấp bởi `POST /
 | `GEMINI_MODEL` | Không | Đổi mô hình Gemini (mặc định `gemini-3.5-flash-lite`) |
 | `CHAT_IP_LIMIT`, `CHAT_DAILY_LIMIT` | Không | Giới hạn số câu hỏi chatbot |
 
-Không đưa file `.env` lên GitHub. Khóa API chỉ dùng ở phía máy chủ.
+Không đưa tệp `.env` lên GitHub. Khóa API chỉ dùng ở phía máy chủ.
 
 ## Cấu trúc thư mục
 
-```
+```text
 src/
   app/            Các trang và API (App Router)
     api/          auth, products, cart, orders, stories, chat, admin
@@ -96,11 +96,11 @@ src/
   lib/            Truy cập cơ sở dữ liệu, xác thực, gửi mail, quy tắc đơn hàng, thuật toán gợi ý, chatbot,
                   apiHandler (bọc lỗi cho mọi API), friendlyError (thông báo lỗi thân thiện ở giao diện)
 public/           Ảnh sản phẩm và tài nguyên tĩnh
-database/         Nâng cấp ràng buộc CSDL và dữ liệu demo (chạy sau file SQL chính)
+database/         Tệp khởi tạo CSDL (sqldoan-moi.sql) và dữ liệu mẫu đơn hàng (seed-demo-data.sql)
 docs/             Tài liệu API: OpenAPI (Swagger) và Postman collection
 ```
 
 ## Lưu ý và hạn chế
 - Chatbot dùng gói miễn phí của Gemini nên có giới hạn lượt dùng, và theo điều khoản gói miễn phí Google có thể dùng nội dung để cải thiện sản phẩm. Chatbot chỉ gửi câu hỏi và danh mục sản phẩm công khai, không gửi thông tin cá nhân.
 - Bộ đếm giới hạn số lần hỏi chatbot lưu trong bộ nhớ máy chủ, khởi động lại là đếm lại.
-- Gợi ý "cũng mua" cần có đơn hàng; chưa có dữ liệu thì mục này tự ẩn.
+- Gợi ý "khách mua cùng" cần có đơn hàng; chưa có dữ liệu thì mục này tự ẩn.
